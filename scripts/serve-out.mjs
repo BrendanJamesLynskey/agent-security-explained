@@ -7,6 +7,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { readFileSync, existsSync } from "node:fs";
 import { join, extname, normalize, resolve } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const ROOT = resolve(process.env.OUT_DIR ?? "out");
 // Accept `[port]`, `-p <port>` and `--port <port>` (Lighthouse CI and Playwright call `pnpm start -p 3000`, as with `next start`).
@@ -81,12 +82,19 @@ createServer(async (req, res) => {
     const body = await readFile(file);
     // the extensionless OG/Twitter cards are given image/png by vercel.json "headers" on Vercel
     const card = /(opengraph|twitter)-image$/.test(file);
-    res.writeHead(status, {
-      "content-type": card
-        ? "image/png"
-        : (TYPES[extname(file)] ?? "application/octet-stream"),
-    });
-    res.end(body);
+    const type = card
+      ? "image/png"
+      : (TYPES[extname(file)] ?? "application/octet-stream");
+    // compress text and cache hashed assets, as Vercel does, so Lighthouse measures the site, not this server
+    const zip =
+      /gzip/.test(req.headers["accept-encoding"] ?? "") &&
+      /text|javascript|json|xml|svg|wasm/.test(type);
+    const headers = { "content-type": type };
+    if (pathname.startsWith("/_next/static/"))
+      headers["cache-control"] = "public, max-age=31536000, immutable";
+    if (zip) headers["content-encoding"] = "gzip";
+    res.writeHead(status, headers);
+    res.end(zip ? gzipSync(body) : body);
   } catch {
     res.writeHead(404, { "content-type": "text/plain" });
     res.end("Not found");
