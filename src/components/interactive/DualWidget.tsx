@@ -13,6 +13,7 @@ import { useState, type ReactNode } from "react";
 import { AnimationPanel } from "@/components/anim/AnimationPanel";
 import { useStepper } from "@/components/anim/useStepper";
 import { DecisionBadge, LabelChip } from "@/components/interactive/LabelChip";
+import { ColourKey } from "@/components/ui/ColourKey";
 import { Choice, Stat } from "@/components/ui/Controls";
 import { useSvgFont } from "@/components/viz/useSvgFont";
 import { P, type Obj } from "@/lib/engine";
@@ -208,6 +209,14 @@ function Dual({
           </g>
         )}
       </svg>
+      <ColourKey
+        items={[
+          { label: "Step's path (now)", colour: OKABE_ITO.blue, mark: "line" },
+          { label: "Policy: allow ✓", colour: DECISION_COLOUR.allow! },
+          { label: "ask ?", colour: DECISION_COLOUR.ask! },
+          { label: "deny ✕", colour: DECISION_COLOUR.deny! },
+        ]}
+      />
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <div
           className="min-w-0 rounded bg-white p-2 text-xs ring-1 ring-neutral-200 dark:bg-neutral-950 dark:ring-neutral-800"

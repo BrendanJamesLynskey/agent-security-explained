@@ -11,6 +11,7 @@ import { useState, type ReactNode } from "react";
 
 import { AnimationPanel } from "@/components/anim/AnimationPanel";
 import { useStepper } from "@/components/anim/useStepper";
+import { ColourKey } from "@/components/ui/ColourKey";
 import { Stat } from "@/components/ui/Controls";
 import { useSvgFont } from "@/components/viz/useSvgFont";
 import { P, type Obj } from "@/lib/engine";
@@ -273,6 +274,26 @@ function Sandbox({
           </g>
         )}
       </svg>
+      <ColourKey
+        items={[
+          {
+            label: "Needed action, allowed",
+            colour: DECISION_COLOUR.allow!,
+            mark: "line",
+          },
+          {
+            label: "Action stopped by a layer",
+            colour: DECISION_COLOUR.deny!,
+            mark: "line",
+          },
+          {
+            label: "Unneeded action, got out",
+            colour: "#E69F00",
+            mark: "line",
+          },
+          { label: "Layer off", colour: MUTED.light, mark: "dashed" },
+        ]}
+      />
       <div
         role="group"
         aria-label="Sandbox layers"
