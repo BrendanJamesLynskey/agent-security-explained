@@ -35,7 +35,7 @@ $$
 P(\text{all miss}) = c + (1 - c) \prod_i q_i \;\ge\; c,
 $$
 
-and the correlation between two layers' misses is $\big(P(\text{both}) - m_i m_j\big) / \sqrt{m_i(1 - m_i)\, m_j(1 - m_j)}$ with $P(\text{both}) = c + (1-c)\, q_i q_j$. Over $N$ attempts, each getting through with probability $p\,P(\text{all miss})$, at least one gets through with probability $1 - \big(1 - p\,P(\text{all miss})\big)^N$, which tends to 1 as $N$ grows for any positive rate. The engine's tests check the closed forms against a seeded simulation of <V of="dp.trials" fmt="int" /> attempts per blind spot, and the animation's draws against the same closed form.
+and the correlation between two layers' misses is $\big(P(\text{both}) - m_i m_j\big) / \sqrt{m_i(1 - m_i)\, m_j(1 - m_j)}$ with $P(\text{both}) = c + (1-c)\, q_i q_j$. Over $N$ attempts, where $p$ is the base rate at which an attempt steers the model, each getting through with probability $p\,P(\text{all miss})$, at least one gets through with probability $1 - \big(1 - p\,P(\text{all miss})\big)^N$, which tends to 1 as $N$ grows for any positive rate. The engine's tests check the closed forms against a seeded simulation of <V of="dp.trials" fmt="int" /> attempts per blind spot, and the animation's draws against the same closed form.
 
 </Layer>
 
