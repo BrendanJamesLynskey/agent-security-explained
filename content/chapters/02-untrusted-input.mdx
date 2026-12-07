@@ -29,7 +29,7 @@ The rates quoted are from their papers, on their models and test suites, and sho
 
 <Layer kind="maths">
 
-Number the calls $1 \ldots n$ and let $r_j$ be the result of call $j$. In a classic agent the model chooses call $k$ after reading $r_1 \ldots r_{k-1}$, so its control label is
+Number the calls $1 \ldots n$ and let $r_j$ be the result of call $j$. In a classic agent the model chooses call $k$ after reading $r_1 \ldots r_{k-1}$, so its control label $c_k$ (the join of the labels $\ell(\cdot)$ of everything that can steer the call) is
 
 $$
 c_k = \ell(\text{request}) \sqcup \bigsqcup_{j<k} \ell(r_j),

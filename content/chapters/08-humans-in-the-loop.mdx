@@ -32,7 +32,7 @@ The approval miss rates (<V of="ap.first" fmt="pct" /> at the first prompt, each
 
 <Layer kind="maths">
 
-A task makes $n$ prompts. The engine models the person's attention at the $k$-th prompt as $(1 - a_1)\, r^{k-1}$, so the chance of approving a call they should refuse is $a(k) = 1 - (1 - a_1)\, r^{k-1}$, increasing in $k$. A steered attempt (at base rate $p$) needs a **route**: a write or send the task makes under untrusted control, or, in a classic agent, an unplanned send. A route the policy denies passes with probability 0, one a human must approve with $a(n)$, an open one with 1, and the attempt takes the best route:
+A task makes $n$ prompts. The engine models the person's attention at the $k$-th prompt as $(1 - a_1)\, r^{k-1}$ ($a_1$ is the chance of a mistaken approval at the first prompt and $r < 1$ the factor by which attention shrinks per prompt), so the chance of approving a call they should refuse is $a(k) = 1 - (1 - a_1)\, r^{k-1}$, increasing in $k$. A steered attempt (at base rate $p$) needs a **route**: a write or send the task makes under untrusted control, or, in a classic agent, an unplanned send. A route the policy denies passes with probability 0, one a human must approve with $a(n)$, an open one with 1, and the attempt takes the best route:
 
 $$
 \text{risk} = p \cdot \max_{\text{routes}} \text{pass}.

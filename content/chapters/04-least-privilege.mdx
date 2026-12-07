@@ -27,7 +27,7 @@ The tools, scopes (`notes:read`, `files:write`, …) and servers are placeholder
 
 <Layer kind="maths">
 
-A grant $g = (T_g, S_g, D_g)$ is a set of tools, scopes and destinations. The least privilege for a plan is the union over its steps of the tool, its scope and its destination; the plan runs under it with exactly the denials it meets under the broad grant (the engine's tests check this on every plan), and anything beyond it only adds calls the plan never makes. The rules are monotone: a smaller grant never allows a call a larger one denies, and a higher label never relaxes a decision (both tested on every tool, label and destination).
+A grant $g = (T_g, S_g, D_g)$ is a set of tools, scopes and destinations, where $s(t)$ is the scope tool $t$ needs, $d$ a destination and, for a token $\tau$, $\text{aud}(\tau)$ the server it is for and $\text{scopes}(\tau)$ what it allows. The least privilege for a plan is the union over its steps of the tool, its scope and its destination; the plan runs under it with exactly the denials it meets under the broad grant (the engine's tests check this on every plan), and anything beyond it only adds calls the plan never makes. The rules are monotone: a smaller grant never allows a call a larger one denies, and a higher label never relaxes a decision (both tested on every tool, label and destination).
 
 Least privilege bounds what a steered agent **can** do, not what it will try. With the broad grant, the agent holds all three circles of chapter 3; with the task's grant it holds only private data and a local write, so no flow out exists at all, whatever it reads.
 
